@@ -27,6 +27,9 @@ for order in orders:
         amount = amount + price * qty
     print(f"{order['id']}번 주문: {amount}원")
 
+    for name, qty in order["items"].items():
+        price = products[name]["price"]
+        print(f"  {name}: {price}원 x {qty}개 = {price * qty}원")
 
 print("=== 2. 할인 적용 ===")
 # TODO 2. 주문 금액이 100,000원 이상이면 10% 할인한 금액을,
